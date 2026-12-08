@@ -35,7 +35,7 @@ scripts/evaluation-pbs-operator-breakdown.sh \
   results/pbs-operator-breakdown
 ```
 
-This evaluation runs PBS across the predefined parameter configurations and records the operator-level timing breakdown. Inspect `results/pbs-operator-breakdown/summary.log` to verify that `NTT`, `INTT`, `VCMM`, `KeySwitch`, and `Decompose` collectively dominate the PBS execution time.
+This evaluation runs PBS across the predefined parameter configurations and records the operator-level timing breakdown. Results: `results/pbs-operator-breakdown/summary.log`.
 
 ### PBS Operator Fault Injection
 
@@ -56,7 +56,7 @@ scripts/evaluation-pbs-operator-fault-injection.sh \
   results/pbs-operator-fault-injection
 ```
 
-This evaluation injects transient single-bit-flip faults into the five PBS operators across the predefined parameter configurations and reports the decryption error rate (DER) in `results/pbs-operator-fault-injection/summary.log`. All five operators have non-negligible DER; `VCMM` and `NTT` are the most error-sensitive, with DER close to \(1 - 1/p\), where \(p\) denotes the plaintext modulus.
+This evaluation injects transient single-bit-flip faults into PBS operators across the predefined parameter configurations and reports the decryption error rate (DER) in `results/pbs-operator-fault-injection/summary.log`. 
 
 ### PBS Operator Protection
 
@@ -78,7 +78,7 @@ scripts/evaluation-operator-protection.sh build-release/bin/examples/binfhe/eval
 scripts/evaluation-operator-protection.sh build-release/bin/examples/binfhe/evaluation-operator-protection results/operator-protection keyswitch
 ```
 
-This evaluation details the execution latency and protection overhead of the five performance-critical PBS operators—NTT, INTT, VCMM, Decompose, and KeySwitch—which collectively account for most PBS execution time, across four schemes: the unprotected baseline, DMR, Naive ABFT, and ResiliTFHE. It validates our scheme's protection-overhead optimization relative to DMR and Naive ABFT.
+This evaluation details the execution latency and protection overhead of the performance-critical PBS operators across four schemes. It validates our scheme's protection-overhead optimization relative to others.
 
 ### Protected Operator Fault-Detection Reliability
 
@@ -100,7 +100,7 @@ scripts/evaluation-operator-reliability.sh build-release/bin/examples/binfhe/eva
 scripts/evaluation-operator-reliability.sh build-release/bin/examples/binfhe/evaluation-operator-reliability results/operator-reliability keyswitch
 ```
 
-This evaluation injects transient single-bit-flip faults into the protected NTT, INTT, VCMM, Decompose, and KeySwitch implementations. For each selected operator, the script automatically evaluates every current fault site, STD128/STD192/STD256, and both single-fault (1F) and two-fault (2F) injections; in 2F experiments, the two faults target distinct dynamic occurrences of the same site during one invocation. The resulting `results/operator-reliability/<OPERATOR>/summary.csv` reports detected, undetected, and masked samples, together with detection and masking rates. A masked sample has no alarm and exactly matches the fault-free output, so it records a fault that did not affect the operator result rather than an undetected erroneous output.
+This evaluation injects transient single-bit-flip faults into the protected operator implementations. Results: `results/operator-reliability/<OPERATOR>/summary.csv`.
 
 ### Operator-Level Full Protection
 
@@ -121,4 +121,12 @@ scripts/evaluation-pbs-operator-full-protection.sh \
   results/pbs-operator-full-protection
 ```
 
-This evaluation compares OpenFHE's native PBS implementation (`No-Protection-PBS`) with `Full-Protection-PBS` for complete TFHE PBS. NTT, INTT, VCMM, Decompose, and KeySwitch use the dedicated optimized detection algorithms; the remaining computations use DMR. The script evaluates STD128, STD192, and STD256, and stores each configuration's trial logs and averaged `summary.csv` in `results/pbs-operator-full-protection/<SECURITY>/`. This evaluation measures the protection overhead introduced when ResiliTFHE's complete operator-level protection is integrated into end-to-end PBS.
+This evaluation compares OpenFHE's native PBS implementation (`No-Protection-PBS`) with `Full-Protection-PBS` for complete TFHE PBS. Results: `results/pbs-operator-full-protection/<SECURITY>/summary.csv`.
+
+## License
+
+The upstream OpenFHE code remains licensed under the
+[BSD 2-Clause License](LICENSE).
+
+Original ResiliTFHE contributions are subject to
+[LICENSE-ResiliTFHE](LICENSE-ResiliTFHE).
